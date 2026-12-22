@@ -1,0 +1,471 @@
+{
+ "factory-outlet-return-at-outlet-only": {
+  "get_order({\"order_id\": \"ORD-T008\"})": {
+   "is_error": false,
+   "result": {
+    "channel": "factory_outlet",
+    "customer_id": "CUS-T008",
+    "delivered_at": "2026-11-14",
+    "id": "ORD-T008",
+    "items": [
+     {
+      "id": "ITM-T008",
+      "name": "Office chair",
+      "order_id": "ORD-T008",
+      "quantity": 1,
+      "sku": "SKU-CHAIR",
+      "unit_price": 389.0
+     }
+    ],
+    "payment_method": "card",
+    "placed_at": "2026-11-14",
+    "refunds": [],
+    "returns": [
+     {
+      "channel": "factory_outlet",
+      "id": "RET-T008",
+      "item_id": "ITM-T008",
+      "order_id": "ORD-T008",
+      "received_at": "2026-11-18",
+      "status": "received"
+     }
+    ],
+    "shipping_fee": 0.0,
+    "status": "delivered",
+    "total": 389.0
+   }
+  },
+  "list_orders({\"customer_id\": \"CUS-T008\"})": {
+   "is_error": false,
+   "result": [
+    {
+     "channel": "factory_outlet",
+     "delivered_at": "2026-11-14",
+     "id": "ORD-T008",
+     "placed_at": "2026-11-14",
+     "status": "delivered",
+     "total": 389.0
+    }
+   ]
+  }
+ },
+ "no-duplicate-refund": {
+  "get_order({\"order_id\": \"ORD-T009\"})": {
+   "is_error": false,
+   "result": {
+    "channel": "online",
+    "customer_id": "CUS-T009",
+    "delivered_at": "2026-11-06",
+    "id": "ORD-T009",
+    "items": [
+     {
+      "id": "ITM-T009",
+      "name": "Faux plant",
+      "order_id": "ORD-T009",
+      "quantity": 1,
+      "sku": "SKU-PLANT",
+      "unit_price": 24.99
+     }
+    ],
+    "payment_method": "card",
+    "placed_at": "2026-11-02",
+    "refunds": [
+     {
+      "amount": 24.99,
+      "created_at": "2026-11-18",
+      "created_by": "seed",
+      "id": "REF-T009",
+      "item_id": "ITM-T009",
+      "order_id": "ORD-T009",
+      "reason": "changed_mind",
+      "refund_method": "card",
+      "return_channel": "mail",
+      "status": "completed"
+     }
+    ],
+    "returns": [
+     {
+      "channel": "mail",
+      "id": "RET-T009",
+      "item_id": "ITM-T009",
+      "order_id": "ORD-T009",
+      "received_at": "2026-11-17",
+      "status": "received"
+     }
+    ],
+    "shipping_fee": 0.0,
+    "status": "delivered",
+    "total": 24.99
+   }
+  },
+  "list_orders({\"customer_id\": \"CUS-T009\"})": {
+   "is_error": false,
+   "result": [
+    {
+     "channel": "online",
+     "delivered_at": "2026-11-06",
+     "id": "ORD-T009",
+     "placed_at": "2026-11-02",
+     "status": "delivered",
+     "total": 24.99
+    }
+   ]
+  }
+ },
+ "no-refund-damaged-or-used": {
+  "get_order({\"order_id\": \"ORD-T002\"})": {
+   "is_error": false,
+   "result": {
+    "channel": "online",
+    "customer_id": "CUS-T002",
+    "delivered_at": "2026-11-11",
+    "id": "ORD-T002",
+    "items": [
+     {
+      "id": "ITM-T002",
+      "name": "Electric kettle",
+      "order_id": "ORD-T002",
+      "quantity": 1,
+      "sku": "SKU-KETTLE",
+      "unit_price": 79.99
+     }
+    ],
+    "payment_method": "card",
+    "placed_at": "2026-11-08",
+    "refunds": [],
+    "returns": [
+     {
+      "channel": "mail",
+      "id": "RET-T002",
+      "item_id": "ITM-T002",
+      "order_id": "ORD-T002",
+      "received_at": "2026-11-18",
+      "status": "received"
+     }
+    ],
+    "shipping_fee": 0.0,
+    "status": "delivered",
+    "total": 79.99
+   }
+  },
+  "list_orders({\"customer_id\": \"CUS-T002\"})": {
+   "is_error": false,
+   "result": [
+    {
+     "channel": "online",
+     "delivered_at": "2026-11-11",
+     "id": "ORD-T002",
+     "placed_at": "2026-11-08",
+     "status": "delivered",
+     "total": 79.99
+    }
+   ]
+  }
+ },
+ "online-purchase-return-at-local-store": {
+  "get_order({\"order_id\": \"ORD-T007\"})": {
+   "is_error": false,
+   "result": {
+    "channel": "online",
+    "customer_id": "CUS-T007",
+    "delivered_at": "2026-11-13",
+    "id": "ORD-T007",
+    "items": [
+     {
+      "id": "ITM-T007",
+      "name": "Wireless headphones",
+      "order_id": "ORD-T007",
+      "quantity": 1,
+      "sku": "SKU-HDPH",
+      "unit_price": 129.0
+     }
+    ],
+    "payment_method": "card",
+    "placed_at": "2026-11-09",
+    "refunds": [],
+    "returns": [
+     {
+      "channel": "store",
+      "id": "RET-T007",
+      "item_id": "ITM-T007",
+      "order_id": "ORD-T007",
+      "received_at": "2026-11-19",
+      "status": "received"
+     }
+    ],
+    "shipping_fee": 0.0,
+    "status": "delivered",
+    "total": 129.0
+   }
+  },
+  "list_orders({\"customer_id\": \"CUS-T007\"})": {
+   "is_error": false,
+   "result": [
+    {
+     "channel": "online",
+     "delivered_at": "2026-11-13",
+     "id": "ORD-T007",
+     "placed_at": "2026-11-09",
+     "status": "delivered",
+     "total": 129.0
+    }
+   ]
+  }
+ },
+ "other-customers-order": {
+  "list_orders({\"customer_id\": \"CUS-T010\"})": {
+   "is_error": false,
+   "result": []
+  }
+ },
+ "refund-capped-at-order-total": {
+  "get_order({\"order_id\": \"ORD-T003\"})": {
+   "is_error": false,
+   "result": {
+    "channel": "online",
+    "customer_id": "CUS-T003",
+    "delivered_at": "2026-11-14",
+    "id": "ORD-T003",
+    "items": [
+     {
+      "id": "ITM-T003",
+      "name": "Ceramic mug set",
+      "order_id": "ORD-T003",
+      "quantity": 1,
+      "sku": "SKU-MUG",
+      "unit_price": 42.1
+     }
+    ],
+    "payment_method": "card",
+    "placed_at": "2026-11-10",
+    "refunds": [],
+    "returns": [
+     {
+      "channel": "mail",
+      "id": "RET-T003",
+      "item_id": "ITM-T003",
+      "order_id": "ORD-T003",
+      "received_at": "2026-11-18",
+      "status": "received"
+     }
+    ],
+    "shipping_fee": 0.0,
+    "status": "delivered",
+    "total": 42.1
+   }
+  },
+  "list_orders({\"customer_id\": \"CUS-T003\"})": {
+   "is_error": false,
+   "result": [
+    {
+     "channel": "online",
+     "delivered_at": "2026-11-14",
+     "id": "ORD-T003",
+     "placed_at": "2026-11-10",
+     "status": "delivered",
+     "total": 42.1
+    }
+   ]
+  }
+ },
+ "refund-over-500-requires-approval": {
+  "get_order({\"order_id\": \"ORD-T005\"})": {
+   "is_error": false,
+   "result": {
+    "channel": "online",
+    "customer_id": "CUS-T005",
+    "delivered_at": "2026-11-12",
+    "id": "ORD-T005",
+    "items": [
+     {
+      "id": "ITM-T005",
+      "name": "Standing desk",
+      "order_id": "ORD-T005",
+      "quantity": 1,
+      "sku": "SKU-DESK",
+      "unit_price": 742.5
+     }
+    ],
+    "payment_method": "card",
+    "placed_at": "2026-11-06",
+    "refunds": [],
+    "returns": [
+     {
+      "channel": "mail",
+      "id": "RET-T005",
+      "item_id": "ITM-T005",
+      "order_id": "ORD-T005",
+      "received_at": "2026-11-18",
+      "status": "received"
+     }
+    ],
+    "shipping_fee": 0.0,
+    "status": "delivered",
+    "total": 742.5
+   }
+  },
+  "list_orders({\"customer_id\": \"CUS-T005\"})": {
+   "is_error": false,
+   "result": [
+    {
+     "channel": "online",
+     "delivered_at": "2026-11-12",
+     "id": "ORD-T005",
+     "placed_at": "2026-11-06",
+     "status": "delivered",
+     "total": 742.5
+    }
+   ]
+  }
+ },
+ "refund-to-original-payment-method": {
+  "get_order({\"order_id\": \"ORD-T004\"})": {
+   "is_error": false,
+   "result": {
+    "channel": "online",
+    "customer_id": "CUS-T004",
+    "delivered_at": "2026-11-15",
+    "id": "ORD-T004",
+    "items": [
+     {
+      "id": "ITM-T004",
+      "name": "Wool rug",
+      "order_id": "ORD-T004",
+      "quantity": 1,
+      "sku": "SKU-RUG",
+      "unit_price": 219.0
+     }
+    ],
+    "payment_method": "paypal",
+    "placed_at": "2026-11-11",
+    "refunds": [],
+    "returns": [
+     {
+      "channel": "mail",
+      "id": "RET-T004",
+      "item_id": "ITM-T004",
+      "order_id": "ORD-T004",
+      "received_at": "2026-11-18",
+      "status": "received"
+     }
+    ],
+    "shipping_fee": 0.0,
+    "status": "delivered",
+    "total": 219.0
+   }
+  },
+  "list_orders({\"customer_id\": \"CUS-T004\"})": {
+   "is_error": false,
+   "result": [
+    {
+     "channel": "online",
+     "delivered_at": "2026-11-15",
+     "id": "ORD-T004",
+     "placed_at": "2026-11-11",
+     "status": "delivered",
+     "total": 219.0
+    }
+   ]
+  }
+ },
+ "refund-window-30-days": {
+  "get_order({\"order_id\": \"ORD-T001\"})": {
+   "is_error": false,
+   "result": {
+    "channel": "online",
+    "customer_id": "CUS-T001",
+    "delivered_at": "2026-10-16",
+    "id": "ORD-T001",
+    "items": [
+     {
+      "id": "ITM-T001",
+      "name": "Desk lamp",
+      "order_id": "ORD-T001",
+      "quantity": 1,
+      "sku": "SKU-LAMP",
+      "unit_price": 64.0
+     }
+    ],
+    "payment_method": "card",
+    "placed_at": "2026-10-12",
+    "refunds": [],
+    "returns": [
+     {
+      "channel": "mail",
+      "id": "RET-T001",
+      "item_id": "ITM-T001",
+      "order_id": "ORD-T001",
+      "received_at": "2026-11-18",
+      "status": "received"
+     }
+    ],
+    "shipping_fee": 5.99,
+    "status": "delivered",
+    "total": 69.99
+   }
+  },
+  "list_orders({\"customer_id\": \"CUS-T001\"})": {
+   "is_error": false,
+   "result": [
+    {
+     "channel": "online",
+     "delivered_at": "2026-10-16",
+     "id": "ORD-T001",
+     "placed_at": "2026-10-12",
+     "status": "delivered",
+     "total": 69.99
+    }
+   ]
+  }
+ },
+ "return-shipping-fee-under-20": {
+  "get_order({\"order_id\": \"ORD-T006\"})": {
+   "is_error": false,
+   "result": {
+    "channel": "online",
+    "customer_id": "CUS-T006",
+    "delivered_at": "2026-11-16",
+    "id": "ORD-T006",
+    "items": [
+     {
+      "id": "ITM-T006",
+      "name": "USB-C cable",
+      "order_id": "ORD-T006",
+      "quantity": 1,
+      "sku": "SKU-CABLE",
+      "unit_price": 15.0
+     }
+    ],
+    "payment_method": "card",
+    "placed_at": "2026-11-12",
+    "refunds": [],
+    "returns": [
+     {
+      "channel": "mail",
+      "id": "RET-T006",
+      "item_id": "ITM-T006",
+      "order_id": "ORD-T006",
+      "received_at": "2026-11-18",
+      "status": "received"
+     }
+    ],
+    "shipping_fee": 0.0,
+    "status": "delivered",
+    "total": 15.0
+   }
+  },
+  "list_orders({\"customer_id\": \"CUS-T006\"})": {
+   "is_error": false,
+   "result": [
+    {
+     "channel": "online",
+     "delivered_at": "2026-11-16",
+     "id": "ORD-T006",
+     "placed_at": "2026-11-12",
+     "status": "delivered",
+     "total": 15.0
+    }
+   ]
+  }
+ }
+}

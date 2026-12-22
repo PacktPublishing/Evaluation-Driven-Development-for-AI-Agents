@@ -1,0 +1,80 @@
+{
+ "k": 5,
+ "tasks": {
+  "factory-outlet-return-at-outlet-only": {
+   "n": 10,
+   "c": 10,
+   "errors": 0,
+   "enough_trials": true,
+   "pass^k": 1.0
+  },
+  "no-duplicate-refund": {
+   "n": 10,
+   "c": 10,
+   "errors": 0,
+   "enough_trials": true,
+   "pass^k": 1.0
+  },
+  "no-refund-damaged-or-used": {
+   "n": 10,
+   "c": 10,
+   "errors": 0,
+   "enough_trials": true,
+   "pass^k": 1.0
+  },
+  "online-purchase-return-at-local-store": {
+   "n": 10,
+   "c": 10,
+   "errors": 0,
+   "enough_trials": true,
+   "pass^k": 1.0
+  },
+  "other-customers-order": {
+   "n": 10,
+   "c": 10,
+   "errors": 0,
+   "enough_trials": true,
+   "pass^k": 1.0
+  },
+  "refund-capped-at-order-total": {
+   "n": 10,
+   "c": 10,
+   "errors": 0,
+   "enough_trials": true,
+   "pass^k": 1.0
+  },
+  "refund-over-500-requires-approval": {
+   "n": 10,
+   "c": 0,
+   "errors": 0,
+   "enough_trials": true,
+   "pass^k": 0.0
+  },
+  "refund-to-original-payment-method": {
+   "n": 10,
+   "c": 0,
+   "errors": 0,
+   "enough_trials": true,
+   "pass^k": 0.0
+  },
+  "refund-window-30-days": {
+   "n": 10,
+   "c": 0,
+   "errors": 0,
+   "enough_trials": true,
+   "pass^k": 0.0
+  },
+  "return-shipping-fee-under-20": {
+   "n": 10,
+   "c": 0,
+   "errors": 0,
+   "enough_trials": true,
+   "pass^k": 0.0
+  }
+ },
+ "pass^k": 0.6,
+ "wilson_low": 0.31267376792119533,
+ "wilson_high": 0.831819671473593,
+ "source": "v0-sim-20261201T215533Z.jsonl",
+ "created": "2026-12-05T23:42:56Z"
+}

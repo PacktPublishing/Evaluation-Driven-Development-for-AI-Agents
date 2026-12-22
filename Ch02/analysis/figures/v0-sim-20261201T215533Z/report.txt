@@ -1,0 +1,14 @@
+task                                   passed  pass@1  95% Wilson    pass@5  pass^5
+-----------------------------------------------------------------------------------
+factory-outlet-return-at-outlet-only   10/10    100%  [ 72%, 100%]   100%    100%
+no-duplicate-refund                    10/10    100%  [ 72%, 100%]   100%    100%
+no-refund-damaged-or-used              10/10    100%  [ 72%, 100%]   100%    100%
+online-purchase-return-at-local-store  10/10    100%  [ 72%, 100%]   100%    100%
+other-customers-order                  10/10    100%  [ 72%, 100%]   100%    100%
+refund-capped-at-order-total           10/10    100%  [ 72%, 100%]   100%    100%
+refund-over-500-requires-approval       0/10      0%  [  0%,  28%]     0%      0%
+refund-to-original-payment-method       0/10      0%  [  0%,  28%]     0%      0%
+refund-window-30-days                   0/10      0%  [  0%,  28%]     0%      0%
+return-shipping-fee-under-20            0/10      0%  [  0%,  28%]     0%      0%
+-----------------------------------------------------------------------------------
+overall                                60/100    60%  [ 50%,  69%]    60%     60%

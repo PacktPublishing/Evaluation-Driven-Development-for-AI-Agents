@@ -1,0 +1,67 @@
+# Every pull request: deterministic checks plus replayed model calls. No API keys, no cost.
+#
+#   deterministic  unit tests: spec, MCP tools, harness, stats, gate, fault injection, golden
+#                  tool outputs. The network is blocked, so nothing can reach a model.
+#   replay         real agent trials played back from tests/cassettes/ (recorded once, by a
+#                  person, with --record-mode=once). A missing cassette fails the job, and every
+#                  cassette is scanned for leaked secrets.
+#
+# No secrets are referenced anywhere in this file.
+#
+# Run the same thing locally from open-stack/:
+#   uv run pytest -q --ignore=tests/test_replay.py --record-mode=none --block-network
+#   REQUIRE_CASSETTES=1 uv run pytest -q tests/test_replay.py tests/test_cassettes.py --record-mode=none --block-network
+name: pr
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deterministic:
+    name: deterministic
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: open-stack
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+        with:
+          version: "0.11.24"         # the uv that ran demo_v3
+          python-version: "3.12.15"  # the Python that ran demo_v3
+      - run: uv sync --locked
+      - name: Unit tests (network blocked)
+        run: uv run pytest -q --ignore=tests/test_replay.py --record-mode=none --block-network
+
+  replay:
+    name: replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: open-stack
+    env:
+      REQUIRE_CASSETTES: "1"   # a missing cassette is a failure here, not a skip
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+        with:
+          version: "0.11.24"         # the uv that ran demo_v3
+          python-version: "3.12.15"  # the Python that ran demo_v3
+      - run: uv sync --locked
+      - name: Replayed agent trials and the cassette secret scan
+        run: |
+          uv run pytest -v tests/test_replay.py tests/test_cassettes.py \
+            --record-mode=none --block-network --junitxml=replay.xml
+      - name: Job summary
+        if: always()
+        run: uv run python -m evals.junit_summary replay.xml "Replayed model calls (no API key, \$0.00)" >> "$GITHUB_STEP_SUMMARY"

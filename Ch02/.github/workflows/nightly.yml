@@ -1,0 +1,179 @@
+# Nightly: the live agent against live models, 5 trials of every task, and a pass^k gate.
+#
+#   trials       5 parallel jobs (the matrix). Each runs every task once with the user
+#                simulator; together, 5 trials per task. About $7.50 a night.
+#   pass^k gate  merges the 5 runs, posts the pass^k table to the job summary, and FAILS if the
+#                lower 95% Wilson bound on pass^5 is below the main-branch baseline
+#                (open-stack/baselines/main.json, always read from main, so a pull request
+#                can't lower the bar by editing it).
+#
+# When it runs:
+#   every night on main (schedule), on demand (Actions > nightly > Run workflow), and on a pull
+#   request once someone adds the `live-evals` label. Without the label, the gate passes for
+#   pull requests that don't touch the agent, and fails for those that do, asking for the label.
+#   Adding the label is the human decision to spend money on that pull request.
+#
+# Needs repository secrets (Settings > Secrets and variables > Actions):
+#   gateway backend (default): ANTHROPIC_BEDROCK_BASE_URL, GATEWAY_API_KEY, and
+#                              ANTHROPIC_CUSTOM_HEADERS if your gateway uses them
+#   litellm backend:           ANTHROPIC_API_KEY, plus the repository variable EVAL_BACKEND=litellm
+# Optional repository variables: EVAL_MODEL, EVAL_SIM_MODEL.
+#
+# Every ${{ }} value a shell command needs is passed through env:, never pasted into run:.
+name: nightly
+on:
+  schedule:
+    - cron: "17 3 * * *"   # 03:17 UTC every day
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Agent model (blank = the backend's default)
+        required: false
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  trials:
+    name: trial ${{ matrix.trial }}
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'live-evals')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false          # one broken job must not cancel the others
+      matrix:
+        trial: [0, 1, 2, 3, 4]
+    defaults:
+      run:
+        working-directory: open-stack
+    env:
+      ANTHROPIC_BEDROCK_BASE_URL: ${{ secrets.ANTHROPIC_BEDROCK_BASE_URL }}
+      ANTHROPIC_CUSTOM_HEADERS: ${{ secrets.ANTHROPIC_CUSTOM_HEADERS }}
+      GATEWAY_API_KEY: ${{ secrets.GATEWAY_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      BACKEND: ${{ vars.EVAL_BACKEND || 'gateway' }}
+      MODEL: ${{ inputs.model || vars.EVAL_MODEL }}
+      SIM_MODEL: ${{ vars.EVAL_SIM_MODEL }}
+      TRIAL: ${{ matrix.trial }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+        with:
+          version: "0.11.24"         # the uv that ran demo_v3
+          python-version: "3.12.15"  # the Python that ran demo_v3
+      - run: uv sync --locked
+      - name: Run every task once, with the user simulator
+        run: |
+          args=(--backend "$BACKEND" --simulate --trials 1 --out "runs/nightly/trial-$TRIAL.jsonl")
+          [ -n "$MODEL" ] && args+=(--model "$MODEL")
+          [ -n "$SIM_MODEL" ] && args+=(--sim-model "$SIM_MODEL")
+          uv run python -m evals.run "${args[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with:
+          name: trial-${{ matrix.trial }}
+          path: open-stack/runs/nightly/trial-${{ matrix.trial }}.jsonl
+          if-no-files-found: ignore
+          retention-days: 30
+
+  aggregate:
+    name: pass^k gate          # make THIS the required status check
+    needs: trials
+    if: ${{ !cancelled() }}    # run even if a trial job failed: missing trials then fail the gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: open-stack
+    env:
+      TRIALS_RESULT: ${{ needs.trials.result }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.sha }}
+      BASE_BRANCH: ${{ github.base_ref || github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          fetch-depth: 0       # to read the baseline from main and to diff a pull request
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+        with:
+          version: "0.11.24"         # the uv that ran demo_v3
+          python-version: "3.12.15"  # the Python that ran demo_v3
+      - run: uv sync --locked
+
+      - name: No live run on this pull request (no live-evals label)
+        if: needs.trials.result == 'skipped'
+        working-directory: .
+        run: |
+          changed=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- \
+            open-stack/agent open-stack/evals open-stack/mcp_servers open-stack/pyproject.toml open-stack/uv.lock spec)
+          if [ -n "$changed" ]; then
+            {
+              echo "## ❌ pass^k gate: live evals needed"
+              echo
+              echo "This pull request changes what the agent does:"
+              echo
+              echo "$changed" | sed 's/^/- `/; s/$/`/'
+              echo
+              echo "Add the **live-evals** label to run 5 live trials of every task (about \$7.50)."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "## ✅ pass^k gate: not needed (this pull request doesn't touch the agent)" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        if: needs.trials.result != 'skipped'
+        with:
+          pattern: trial-*
+          merge-multiple: true
+          path: open-stack/runs/nightly
+
+      - name: Main-branch baseline
+        if: needs.trials.result != 'skipped'
+        run: |
+          mkdir -p runs/nightly
+          git show "origin/$BASE_BRANCH:open-stack/baselines/main.json" > runs/main-baseline.json 2>/dev/null \
+            || { rm -f runs/main-baseline.json; echo "No baseline on $BASE_BRANCH yet."; }
+          ls -l runs/nightly/
+
+      - name: pass^k gate (the table goes to the job summary)
+        if: needs.trials.result != 'skipped'
+        run: |
+          shopt -s nullglob
+          files=(runs/nightly/trial-*.jsonl)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "## ❌ pass^k gate: no trial produced results" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          uv run python -m stats.gate "${files[@]}" --k 5 --baseline runs/main-baseline.json \
+            --merged-out runs/nightly/merged.jsonl --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Full report
+        if: always() && needs.trials.result != 'skipped' && hashFiles('open-stack/runs/nightly/merged.jsonl') != ''
+        run: |
+          {
+            echo "<details><summary>Full report: pass@1, Wilson intervals, pass@5</summary>"
+            echo
+            echo '```'
+            uv run python -m stats.report runs/nightly/merged.jsonl
+            echo '```'
+            echo "</details>"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Baseline candidate (main only)
+        if: success() && needs.trials.result != 'skipped' && github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+        run: |
+          uv run python -m stats.gate runs/nightly/merged.jsonl --write-baseline runs/nightly/baseline-candidate.json
+          echo "To raise the bar: download **nightly-results**, copy baseline-candidate.json to open-stack/baselines/main.json, and open a pull request." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always() && needs.trials.result != 'skipped'
+        with:
+          name: nightly-results
+          path: open-stack/runs/nightly/
+          retention-days: 90

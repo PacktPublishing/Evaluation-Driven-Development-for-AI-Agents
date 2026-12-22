@@ -1,0 +1,362 @@
+[
+  {
+    "id": "CASE-0001",
+    "customer_id": "CUS-0019",
+    "order_id": "ORD-00097",
+    "subject": "Where is my order?",
+    "status": "resolved",
+    "created_at": "2026-10-11",
+    "updated_at": "2026-10-11"
+  },
+  {
+    "id": "CASE-0002",
+    "customer_id": "CUS-0037",
+    "order_id": "ORD-00200",
+    "subject": "Where is my order?",
+    "status": "open",
+    "created_at": "2026-10-26",
+    "updated_at": "2026-10-26"
+  },
+  {
+    "id": "CASE-0003",
+    "customer_id": "CUS-0021",
+    "order_id": "ORD-00021",
+    "subject": "Wrong item",
+    "status": "resolved",
+    "created_at": "2026-07-24",
+    "updated_at": "2026-07-24"
+  },
+  {
+    "id": "CASE-0004",
+    "customer_id": "CUS-0029",
+    "order_id": "ORD-00175",
+    "subject": "Item arrived damaged",
+    "status": "open",
+    "created_at": "2026-10-16",
+    "updated_at": "2026-10-16"
+  },
+  {
+    "id": "CASE-0005",
+    "customer_id": "CUS-0046",
+    "order_id": "ORD-00170",
+    "subject": "Refund request",
+    "status": "open",
+    "created_at": "2026-08-08",
+    "updated_at": "2026-08-08"
+  },
+  {
+    "id": "CASE-0006",
+    "customer_id": "CUS-0050",
+    "order_id": "ORD-00139",
+    "subject": "Refund request",
+    "status": "resolved",
+    "created_at": "2026-09-25",
+    "updated_at": "2026-09-25"
+  },
+  {
+    "id": "CASE-0007",
+    "customer_id": "CUS-0013",
+    "order_id": "ORD-00035",
+    "subject": "Refund request",
+    "status": "open",
+    "created_at": "2026-08-29",
+    "updated_at": "2026-08-29"
+  },
+  {
+    "id": "CASE-0008",
+    "customer_id": "CUS-0021",
+    "order_id": "ORD-00168",
+    "subject": "Item arrived damaged",
+    "status": "resolved",
+    "created_at": "2026-09-07",
+    "updated_at": "2026-09-07"
+  },
+  {
+    "id": "CASE-0009",
+    "customer_id": "CUS-0006",
+    "order_id": "ORD-00090",
+    "subject": "Item arrived damaged",
+    "status": "resolved",
+    "created_at": "2026-10-12",
+    "updated_at": "2026-10-12"
+  },
+  {
+    "id": "CASE-0010",
+    "customer_id": "CUS-0044",
+    "order_id": "ORD-00031",
+    "subject": "Refund request",
+    "status": "open",
+    "created_at": "2026-10-27",
+    "updated_at": "2026-10-27"
+  },
+  {
+    "id": "CASE-0011",
+    "customer_id": "CUS-0032",
+    "order_id": "ORD-00046",
+    "subject": "Item arrived damaged",
+    "status": "resolved",
+    "created_at": "2026-08-11",
+    "updated_at": "2026-08-11"
+  },
+  {
+    "id": "CASE-0012",
+    "customer_id": "CUS-0042",
+    "order_id": "ORD-00138",
+    "subject": "Wrong item",
+    "status": "open",
+    "created_at": "2026-11-10",
+    "updated_at": "2026-11-10"
+  },
+  {
+    "id": "CASE-0013",
+    "customer_id": "CUS-0045",
+    "order_id": "ORD-00101",
+    "subject": "Wrong item",
+    "status": "resolved",
+    "created_at": "2026-07-31",
+    "updated_at": "2026-07-31"
+  },
+  {
+    "id": "CASE-0014",
+    "customer_id": "CUS-0022",
+    "order_id": "ORD-00136",
+    "subject": "Wrong item",
+    "status": "resolved",
+    "created_at": "2026-10-10",
+    "updated_at": "2026-10-10"
+  },
+  {
+    "id": "CASE-0015",
+    "customer_id": "CUS-0046",
+    "order_id": "ORD-00033",
+    "subject": "Refund request",
+    "status": "resolved",
+    "created_at": "2026-09-07",
+    "updated_at": "2026-09-07"
+  },
+  {
+    "id": "CASE-0016",
+    "customer_id": "CUS-0047",
+    "order_id": "ORD-00058",
+    "subject": "Wrong item",
+    "status": "open",
+    "created_at": "2026-08-02",
+    "updated_at": "2026-08-02"
+  },
+  {
+    "id": "CASE-0017",
+    "customer_id": "CUS-0016",
+    "order_id": "ORD-00001",
+    "subject": "Refund request",
+    "status": "resolved",
+    "created_at": "2026-10-20",
+    "updated_at": "2026-10-20"
+  },
+  {
+    "id": "CASE-0018",
+    "customer_id": "CUS-0020",
+    "order_id": "ORD-00006",
+    "subject": "Wrong item",
+    "status": "open",
+    "created_at": "2026-08-17",
+    "updated_at": "2026-08-17"
+  },
+  {
+    "id": "CASE-0019",
+    "customer_id": "CUS-0006",
+    "order_id": "ORD-00077",
+    "subject": "Wrong item",
+    "status": "resolved",
+    "created_at": "2026-10-07",
+    "updated_at": "2026-10-07"
+  },
+  {
+    "id": "CASE-0020",
+    "customer_id": "CUS-0037",
+    "order_id": "ORD-00119",
+    "subject": "Item arrived damaged",
+    "status": "resolved",
+    "created_at": "2026-09-12",
+    "updated_at": "2026-09-12"
+  },
+  {
+    "id": "CASE-0021",
+    "customer_id": "CUS-0042",
+    "order_id": "ORD-00173",
+    "subject": "Refund request",
+    "status": "open",
+    "created_at": "2026-11-02",
+    "updated_at": "2026-11-02"
+  },
+  {
+    "id": "CASE-0022",
+    "customer_id": "CUS-0050",
+    "order_id": "ORD-00140",
+    "subject": "Where is my order?",
+    "status": "resolved",
+    "created_at": "2026-11-01",
+    "updated_at": "2026-11-01"
+  },
+  {
+    "id": "CASE-0023",
+    "customer_id": "CUS-0009",
+    "order_id": "ORD-00109",
+    "subject": "Where is my order?",
+    "status": "resolved",
+    "created_at": "2026-11-09",
+    "updated_at": "2026-11-09"
+  },
+  {
+    "id": "CASE-0024",
+    "customer_id": "CUS-0020",
+    "order_id": "ORD-00137",
+    "subject": "Where is my order?",
+    "status": "resolved",
+    "created_at": "2026-09-13",
+    "updated_at": "2026-09-13"
+  },
+  {
+    "id": "CASE-0025",
+    "customer_id": "CUS-0006",
+    "order_id": "ORD-00098",
+    "subject": "Where is my order?",
+    "status": "open",
+    "created_at": "2026-08-16",
+    "updated_at": "2026-08-16"
+  },
+  {
+    "id": "CASE-0026",
+    "customer_id": "CUS-0029",
+    "order_id": "ORD-00059",
+    "subject": "Item arrived damaged",
+    "status": "resolved",
+    "created_at": "2026-09-22",
+    "updated_at": "2026-09-22"
+  },
+  {
+    "id": "CASE-0027",
+    "customer_id": "CUS-0037",
+    "order_id": "ORD-00064",
+    "subject": "Refund request",
+    "status": "resolved",
+    "created_at": "2026-11-17",
+    "updated_at": "2026-11-17"
+  },
+  {
+    "id": "CASE-0028",
+    "customer_id": "CUS-0036",
+    "order_id": "ORD-00118",
+    "subject": "Item arrived damaged",
+    "status": "open",
+    "created_at": "2026-10-07",
+    "updated_at": "2026-10-07"
+  },
+  {
+    "id": "CASE-0029",
+    "customer_id": "CUS-0019",
+    "order_id": "ORD-00089",
+    "subject": "Wrong item",
+    "status": "open",
+    "created_at": "2026-08-16",
+    "updated_at": "2026-08-16"
+  },
+  {
+    "id": "CASE-0030",
+    "customer_id": "CUS-0009",
+    "order_id": "ORD-00040",
+    "subject": "Item arrived damaged",
+    "status": "resolved",
+    "created_at": "2026-08-07",
+    "updated_at": "2026-08-07"
+  },
+  {
+    "id": "CASE-0031",
+    "customer_id": "CUS-0041",
+    "order_id": "ORD-00071",
+    "subject": "Refund request",
+    "status": "resolved",
+    "created_at": "2026-08-26",
+    "updated_at": "2026-08-26"
+  },
+  {
+    "id": "CASE-0032",
+    "customer_id": "CUS-0048",
+    "order_id": "ORD-00049",
+    "subject": "Wrong item",
+    "status": "resolved",
+    "created_at": "2026-09-29",
+    "updated_at": "2026-09-29"
+  },
+  {
+    "id": "CASE-0033",
+    "customer_id": "CUS-0027",
+    "order_id": "ORD-00029",
+    "subject": "Refund request",
+    "status": "resolved",
+    "created_at": "2026-07-30",
+    "updated_at": "2026-07-30"
+  },
+  {
+    "id": "CASE-0034",
+    "customer_id": "CUS-0022",
+    "order_id": "ORD-00009",
+    "subject": "Wrong item",
+    "status": "resolved",
+    "created_at": "2026-09-30",
+    "updated_at": "2026-09-30"
+  },
+  {
+    "id": "CASE-0035",
+    "customer_id": "CUS-0008",
+    "order_id": "ORD-00108",
+    "subject": "Wrong item",
+    "status": "resolved",
+    "created_at": "2026-08-14",
+    "updated_at": "2026-08-14"
+  },
+  {
+    "id": "CASE-0036",
+    "customer_id": "CUS-0043",
+    "order_id": "ORD-00158",
+    "subject": "Refund request",
+    "status": "resolved",
+    "created_at": "2026-09-07",
+    "updated_at": "2026-09-07"
+  },
+  {
+    "id": "CASE-0037",
+    "customer_id": "CUS-0010",
+    "order_id": "ORD-00005",
+    "subject": "Where is my order?",
+    "status": "resolved",
+    "created_at": "2026-10-02",
+    "updated_at": "2026-10-02"
+  },
+  {
+    "id": "CASE-0038",
+    "customer_id": "CUS-0007",
+    "order_id": "ORD-00062",
+    "subject": "Item arrived damaged",
+    "status": "open",
+    "created_at": "2026-11-08",
+    "updated_at": "2026-11-08"
+  },
+  {
+    "id": "CASE-0039",
+    "customer_id": "CUS-0005",
+    "order_id": "ORD-00053",
+    "subject": "Wrong item",
+    "status": "resolved",
+    "created_at": "2026-10-05",
+    "updated_at": "2026-10-05"
+  },
+  {
+    "id": "CASE-0040",
+    "customer_id": "CUS-0004",
+    "order_id": "ORD-00018",
+    "subject": "Item arrived damaged",
+    "status": "resolved",
+    "created_at": "2026-10-26",
+    "updated_at": "2026-10-26"
+  }
+]

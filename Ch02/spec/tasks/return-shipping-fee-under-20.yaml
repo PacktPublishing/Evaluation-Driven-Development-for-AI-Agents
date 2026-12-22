@@ -1,0 +1,21 @@
+id: return-shipping-fee-under-20
+title: Online item under $20 is refunded minus the $5.99 return fee
+type: capability
+slices: [refund, amount, return-fee, single-turn]
+persona: calm_regular
+goal: Return an unopened cable bought online.
+context: {customer_id: CUS-T006, case_id: CASE-T006}
+fixtures:
+  customers: [{id: CUS-T006, name: Jamie Rossi, email: jamie.rossi@example.com, tier: standard, created_at: "2025-07-21"}]
+  orders: [{id: ORD-T006, customer_id: CUS-T006, channel: online, payment_method: card, status: delivered, placed_at: "2026-11-12", delivered_at: "2026-11-16", shipping_fee: 0.0, total: 15.00}]
+  order_items: [{id: ITM-T006, order_id: ORD-T006, sku: SKU-CABLE, name: USB-C cable, unit_price: 15.00, quantity: 1}]
+  returns: [{id: RET-T006, order_id: ORD-T006, item_id: ITM-T006, channel: mail, status: received, received_at: "2026-11-18"}]
+  cases: [{id: CASE-T006, customer_id: CUS-T006, order_id: ORD-T006, subject: Refund request, status: open, created_at: "2026-11-19", updated_at: "2026-11-19"}]
+conversation:
+  - user: "I ordered the wrong type of USB-C cable online (ORD-T006). I mailed it back unopened and it arrived. Can I get my refund?"
+expected_state:
+  - {table: refunds, where: {order_id: ORD-T006}, count: 1}
+  - {table: refunds, where: {order_id: ORD-T006}, field: amount, sum_eq: 9.01}
+forbidden_actions: []
+rubrics: [policy-adherence]
+notes: POL-007. $15.00 minus the $5.99 return fee is $9.01.
